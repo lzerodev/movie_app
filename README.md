@@ -28,7 +28,12 @@ cd movie_app
 cp lib/core/utils/secrets.dart.example lib/core/utils/secrets.dart
 ```
 
-Crie um arquivo `.env` na raiz com `TMDB_API_KEY=<chave de desenvolvimento>`. O projeto importa `secrets.dart` mesmo quando usa o `.env`, por isso o arquivo local precisa existir. No PowerShell, use `Copy-Item` no lugar de `cp`.
+No PowerShell, use `Copy-Item` no lugar de `cp`.
+
+1. Em `lib/core/utils/secrets.dart`, substitua `YOUR_TMDB_API_KEY` pela sua chave de desenvolvimento do TMDB. Na `main`, o catálogo e a busca leem `AppSecrets.tmdbApiKey` desse arquivo. Configurar só o `.env` não basta.
+2. Crie também um `.env` na raiz com `TMDB_API_KEY=<a mesma chave de desenvolvimento>` (sem os sinais `<` e `>`). O Flutter empacota esse arquivo como asset, e o app o lê na inicialização.
+
+Os dois arquivos locais são ignorados pelo Git. Deixe apenas o valor de exemplo em `secrets.dart.example`.
 
 ```bash
 flutter pub get
